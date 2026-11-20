@@ -1,0 +1,19 @@
+# Core NLP & Deep Learning
+torch>=2.0.0
+transformers>=4.35.0
+datasets>=2.14.0
+pythainlp>=5.0.0
+ctranslate2>=4.0.0
+onnxruntime>=1.16.0
+
+# Evaluation & Metrics
+editdistance>=0.6.2
+scikit-learn>=1.3.0
+pydantic>=2.0.0
+
+# Testing & Quality
+pytest>=7.4.0
+pytest-cov>=4.1.0
+
+# Web Demo & UI
+gradio>=4.0.0

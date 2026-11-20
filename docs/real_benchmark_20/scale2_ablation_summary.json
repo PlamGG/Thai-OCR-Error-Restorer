@@ -1,0 +1,57 @@
+[
+  {
+    "config": "Config 1 — Current (Baseline)",
+    "overall_cer_red_pct": 5.69,
+    "unseen_cer_red_pct": 1.56,
+    "dpr_pct": 100.0,
+    "or_pct": 0.0,
+    "lines_regressed": 3,
+    "neural_calls": 73,
+    "neural_ratio_pct": 35.4,
+    "avg_latency_ms": 445.5
+  },
+  {
+    "config": "Config 2 — Relaxed Router",
+    "overall_cer_red_pct": 4.4,
+    "unseen_cer_red_pct": 1.04,
+    "dpr_pct": 100.0,
+    "or_pct": 1.75,
+    "lines_regressed": 7,
+    "neural_calls": 99,
+    "neural_ratio_pct": 48.1,
+    "avg_latency_ms": 603.6
+  },
+  {
+    "config": "Config 3 — Relaxed Guard",
+    "overall_cer_red_pct": 5.69,
+    "unseen_cer_red_pct": 1.56,
+    "dpr_pct": 100.0,
+    "or_pct": 0.0,
+    "lines_regressed": 3,
+    "neural_calls": 73,
+    "neural_ratio_pct": 35.4,
+    "avg_latency_ms": 445.5
+  },
+  {
+    "config": "Config 4 — Balanced Combo",
+    "overall_cer_red_pct": 4.4,
+    "unseen_cer_red_pct": 1.04,
+    "dpr_pct": 100.0,
+    "or_pct": 1.75,
+    "lines_regressed": 7,
+    "neural_calls": 99,
+    "neural_ratio_pct": 48.1,
+    "avg_latency_ms": 603.6
+  },
+  {
+    "config": "Config 5 — Upper Bound (ByT5 Raw)",
+    "overall_cer_red_pct": -592.29,
+    "unseen_cer_red_pct": -366.15,
+    "dpr_pct": 41.07,
+    "or_pct": 64.91,
+    "lines_regressed": 151,
+    "neural_calls": 206,
+    "neural_ratio_pct": 100.0,
+    "avg_latency_ms": 1254.4
+  }
+]
