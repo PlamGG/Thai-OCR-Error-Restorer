@@ -1,0 +1,81 @@
+{
+  "metadata": {
+    "protocol": "R8 Blind Sampling (Single Evaluation Run in Stage 5)",
+    "seed": 46,
+    "total_documents": 10,
+    "total_gt_lines": 321,
+    "disjoint_from_locked_20": true
+  },
+  "holdout_documents": [
+    {
+      "id": "994B0E2F",
+      "domain": "Government",
+      "category": "Government",
+      "task": "Full-page OCR",
+      "line_count": 7
+    },
+    {
+      "id": "1246E9A0",
+      "domain": "Government",
+      "category": "Government",
+      "task": "Document parsing",
+      "line_count": 30
+    },
+    {
+      "id": "C56EA8A9",
+      "domain": "Finance",
+      "category": "Finance",
+      "task": "Full-page OCR",
+      "line_count": 40
+    },
+    {
+      "id": "A3F4B490",
+      "domain": "Finance",
+      "category": "Finance",
+      "task": "Full-page OCR",
+      "line_count": 27
+    },
+    {
+      "id": "52A433B2",
+      "domain": "Retail_Receipt",
+      "category": "Food & Beverage",
+      "task": "Full-page OCR",
+      "line_count": 23
+    },
+    {
+      "id": "8F424A1D",
+      "domain": "Retail_Receipt",
+      "category": "Retail",
+      "task": "Full-page OCR",
+      "line_count": 6
+    },
+    {
+      "id": "3F29C686",
+      "domain": "Academic",
+      "category": "Education",
+      "task": "Document parsing",
+      "line_count": 86
+    },
+    {
+      "id": "5FF078A0",
+      "domain": "Academic",
+      "category": "Education",
+      "task": "Full-page OCR",
+      "line_count": 13
+    },
+    {
+      "id": "8A16F1D6",
+      "domain": "Academic",
+      "category": "Education",
+      "task": "Full-page OCR",
+      "line_count": 57
+    },
+    {
+      "id": "CDC4DB78",
+      "domain": "Academic",
+      "category": "Education",
+      "task": "Document parsing",
+      "line_count": 32
+    }
+  ]
+}

@@ -11,6 +11,16 @@ data/raw/**
 !data/raw/.gitkeep
 data/processed/**
 !data/processed/.gitkeep
+data/fresh_holdout_images/
+data/stage2_mini_harvest/
 models/**
 !models/.gitkeep
+!models/MODEL_CARD.md
+# Internal Technical Documentation & Offline Artifacts (Kept locally only)
+DOCS.md
+docs/DEPLOYMENT_GUIDE.md
+*.pdf
+docs/*.pdf
+Thai_OCR_Error_Restorer_Documentation.pdf
+
 .env

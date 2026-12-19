@@ -1,6 +1,6 @@
 # DuckerOCR-Restore-Thai — Development Specification (v2.2 Hardened -> Public Release v1.0)
 
-> **การกำกับดูแลทางวิศวกรรม (Governance):** สเปกฉบับนี้อยู่ภายใต้การกำกับของ [CORE_RULES.md](file:///c:/Users/Plam/Desktop/kaggle/I-PRD-i-dea/Thai-OCR-Error-Restorer/CORE_RULES.md) ซึ่งเป็นแหล่งอ้างอิงกฎเดียว (Single Source of Truth) ของโครงการ การเปลี่ยนแปลงเกณฑ์ตัดสินใดๆ หลังจากสร้าง Git Tag `plan-v2.2-locked` ต้องบันทึกลงใน `CHANGELOG.md` เท่านั้น
+> **การกำกับดูแลทางวิศวกรรม (Governance):** สเปกฉบับนี้อยู่ภายใต้การกำกับของ [CORE_RULES.md](CORE_RULES.md) ซึ่งเป็นแหล่งอ้างอิงกฎเดียว (Single Source of Truth) ของโครงการ การเปลี่ยนแปลงเกณฑ์ตัดสินใดๆ หลังจากสร้าง Git Tag `plan-v2.2-locked` ต้องบันทึกลงใน `CHANGELOG.md` เท่านั้น
 
 ---
 
@@ -181,14 +181,4 @@
 ---
 
 ## 5. Acceptance Criteria Summary (Master KPIs)
-| Metric | Role | Baseline (Raw EasyOCR) | Minimum Pass (Release v1.0) | Stretch Goal | Evaluation Rigor | Hard / Soft |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Overcorrection Rate (OR)** | Safety | — | **`<= 1.5%`** | `<= 1.0%` | Observed + 95% Wilson Interval | **HARD (Non-negotiable)** |
-| **Effective DPR (Numeric Safety)** | Safety | — | **`>= 99.8%`** | `100.0%` | Observed + 95% Wilson Interval | **HARD (Non-negotiable)** |
-| **Pooled OR (Combined)** | Safety | — | **`<= 1.5%`** | `<= 1.0%` | 569 lines + Fresh Holdout | **HARD (Non-negotiable)** |
-| **Relative CER Reduction** | Performance | `0.00%` (Raw `6.19%`) | **`>= +10%` to `+15%`** | `>= +20%` | Mean $\ge 10\%$ & 95% CI Lower Bound $> 0$ | Soft (2 Retries -> Fallback) |
-| **ByT5 Utility (Config A vs 1.5)** | Rigor (R4) | — | **Paired CI Lower Bound $> 0$** | Lower Bound $\ge +5\%$ | Paired 10k Bootstrap (A - 1.5) | **HARD for ByT5 Claim** |
-| **Fresh Holdout Validation** | Confirmation | — | **Reduction $> 0.0\%$** | $\ge +10.0\%$ | 10 docs (GT $\ge 300$); OR $\le 1.5\%$ (1-err RCA) | **HARD on Safety** |
-| **Guard Revert Rate** | Operational | — | **`<= 25%`** | `<= 15%` | Subordinate to OR/DPR | Soft |
-| **CPU Latency** | Operational | — | **`<= 300 ms/line`** | `<= 150 ms` (ONNX) | Standard CPU | Soft |
-| **Thai WER (`newmm`)** | Secondary | `0.00%` | **Report delta** | — | PyThaiNLP newmm | Supporting |
+| Metric | Role | Baseline (Raw EasyOCR) | Minimum Pass (Release v1.0) | Stretch Goal | Evaluation Rigor | Hard / Soft | |:--- | :---: | :---: | :---: | :---: | :---: | :---: | |**Overcorrection Rate (OR)** | Safety | — | **`<= 1.5%`** | `<= 1.0%` | Observed + 95% Wilson Interval | **HARD (Non-negotiable)** | |**Effective DPR (Numeric Safety)** | Safety | — | **`>= 99.8%`** | `100.0%` | Observed + 95% Wilson Interval | **HARD (Non-negotiable)** | |**Pooled OR (Combined)** | Safety | — | **`<= 1.5%`** | `<= 1.0%` | 569 lines + Fresh Holdout | **HARD (Non-negotiable)** | |**Relative CER Reduction** | Performance | `0.00%` (Raw `6.19%`) | **`>= +10%` to `+15%`** | `>= +20%` | Mean $\ge 10\%$ & 95% CI Lower Bound $> 0$ | Soft (2 Retries -> Fallback) | |**ByT5 Utility (Config A vs 1.5)** | Rigor (R4) | — | **Paired CI Lower Bound $> 0$** | Lower Bound $\ge +5\%$ | Paired 10k Bootstrap (A - 1.5) | **HARD for ByT5 Claim** | |**Fresh Holdout Validation** | Confirmation | — | **Reduction $> 0.0\%$** | $\ge +10.0\%$ | 10 docs (GT $\ge 300$); OR $\le 1.5\%$ (1-err RCA) | **HARD on Safety** | |**Guard Revert Rate** | Operational | — | **`<= 25%`** | `<= 15%` | Subordinate to OR/DPR | Soft | |**CPU Latency** | Operational | — | **`<= 300 ms/line`** | `<= 150 ms` (ONNX) | Standard CPU | Soft | |**Thai WER (`newmm`)** | Secondary | `0.00%` | **Report delta** | — | PyThaiNLP newmm | Supporting |

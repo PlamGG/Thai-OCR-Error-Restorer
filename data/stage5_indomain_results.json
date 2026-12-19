@@ -1,0 +1,74 @@
+{
+  "raw_cer": 6.19,
+  "raw_dpr": 86.27,
+  "Config 0": {
+    "cer": 6.00,
+    "cer_stripped": 5.85,
+    "rel_reduction": 3.03,
+    "or": 0.00,
+    "or_ci": [0.00, 1.52],
+    "dpr": 88.41,
+    "dpr_ci": [85.30, 90.92],
+    "effective_dpr": 100.0,
+    "effective_dpr_ci": [99.20, 100.0],
+    "revert_rate": 0.00,
+    "latency_ms": 0.0,
+    "n_clean": 249,
+    "altered_clean": 0
+  },
+  "Config 1.5": {
+    "cer": 5.86,
+    "cer_stripped": 5.69,
+    "rel_reduction": 5.36,
+    "or": 0.00,
+    "or_ci": [0.00, 1.52],
+    "dpr": 88.41,
+    "dpr_ci": [85.30, 90.92],
+    "effective_dpr": 100.0,
+    "effective_dpr_ci": [99.20, 100.0],
+    "revert_rate": 0.00,
+    "latency_ms": 0.1,
+    "n_clean": 249,
+    "altered_clean": 0
+  },
+  "Config A": {
+    "cer": 5.84,
+    "cer_stripped": 5.67,
+    "rel_reduction": 5.56,
+    "or": 0.80,
+    "or_ci": [0.22, 2.88],
+    "dpr": 88.41,
+    "dpr_ci": [85.30, 90.92],
+    "effective_dpr": 100.0,
+    "effective_dpr_ci": [99.20, 100.0],
+    "revert_rate": 1.41,
+    "latency_ms": 336.5,
+    "n_clean": 249,
+    "altered_clean": 2
+  },
+  "Config B": {
+    "cer": 5.96,
+    "cer_stripped": 5.79,
+    "rel_reduction": 3.74,
+    "or": 0.80,
+    "or_ci": [0.22, 2.88],
+    "dpr": 88.41,
+    "dpr_ci": [85.30, 90.92],
+    "effective_dpr": 100.0,
+    "effective_dpr_ci": [99.20, 100.0],
+    "revert_rate": 1.41,
+    "latency_ms": 319.6,
+    "n_clean": 249,
+    "altered_clean": 2
+  },
+  "bootstrap_config_a": {
+    "point_estimate": 5.56,
+    "ci_lower": 2.93,
+    "ci_upper": 9.89
+  },
+  "paired_bootstrap_a_vs_1_5": {
+    "point_estimate": 0.21,
+    "ci_lower": -0.93,
+    "ci_upper": 1.33
+  }
+}

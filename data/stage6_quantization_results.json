@@ -1,0 +1,20 @@
+{
+  "conversion": {
+    "conversion_time_sec": 30.0,
+    "src_size_mb": 1140.9259223937988,
+    "tgt_size_mb": 286.13015365600586,
+    "compression_ratio": 74.92123300558632
+  },
+  "benchmark": {
+    "num_test_lines": 50,
+    "fp32_latency_ms": 1942.6709080000728,
+    "int8_latency_ms": 691.6926979997515,
+    "speedup_factor": 2.8085751282584317,
+    "raw_cer": 3.989769820971867,
+    "cer_fp32": 3.0690537084398977,
+    "cer_int8": 3.0179028132992327,
+    "parity_match_rate": 98.0,
+    "effective_dpr": 100.0
+  },
+  "timestamp": "2026-11-21T02:10:33"
+}

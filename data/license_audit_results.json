@@ -1,0 +1,67 @@
+{
+  "typhoon-ai/ThaiOCRBench": {
+    "id": "typhoon-ai/ThaiOCRBench",
+    "license": "cc-by-sa-4.0",
+    "private": false,
+    "downloads": 804,
+    "tags": [
+      "task_categories:image-text-to-text",
+      "language:th",
+      "license:cc-by-sa-4.0",
+      "size_categories:1K<n<10K",
+      "format:parquet",
+      "format:optimized-parquet",
+      "modality:image",
+      "modality:text",
+      "library:datasets",
+      "library:dask",
+      "library:polars",
+      "library:mlcroissant",
+      "arxiv:2511.04479"
+    ]
+  },
+  "pepder/thai-ocr-text-images": {
+    "id": "pepder/thai-ocr-text-images",
+    "license": "cc-by-4.0",
+    "private": false,
+    "downloads": 125,
+    "tags": [
+      "task_categories:image-to-text",
+      "language:th",
+      "license:cc-by-4.0",
+      "size_categories:n<1K",
+      "format:imagefolder",
+      "modality:image",
+      "modality:text",
+      "modality:document",
+      "library:datasets",
+      "library:mlcroissant",
+      "thai",
+      "ocr",
+      "text-recognition",
+      "document"
+    ]
+  },
+  "openthaigpt/thai-ocr-evaluation": {
+    "id": "openthaigpt/thai-ocr-evaluation",
+    "license": "cc-by-sa-4.0",
+    "private": false,
+    "downloads": 576,
+    "tags": [
+      "language:th",
+      "language:en",
+      "license:cc-by-sa-4.0",
+      "size_categories:n<1K",
+      "format:imagefolder",
+      "modality:image",
+      "modality:text",
+      "library:datasets",
+      "library:mlcroissant",
+      "OCR",
+      "dataset",
+      "evaluation",
+      "multilingual",
+      "handwritten"
+    ]
+  }
+}

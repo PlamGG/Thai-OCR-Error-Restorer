@@ -1,0 +1,289 @@
+{
+  "metadata": {
+    "description": "30-50 disjoint sample pages for Phase 0 OCR Engine comparison (OpenThai2.0 vs EasyOCR vs Tesseract)",
+    "total_pages": 40,
+    "total_lines": 1353
+  },
+  "pages": [
+    {
+      "id": "39EF3A1C",
+      "domain": "Government",
+      "category": "Medical",
+      "task": "Table parsing",
+      "line_count": 34
+    },
+    {
+      "id": "9DD3CA14",
+      "domain": "Government",
+      "category": "Agriculture",
+      "task": "Full-page OCR",
+      "line_count": 17
+    },
+    {
+      "id": "33067A35",
+      "domain": "Government",
+      "category": "Government",
+      "task": "Full-page OCR",
+      "line_count": 12
+    },
+    {
+      "id": "5BEB845D",
+      "domain": "Government",
+      "category": "Government",
+      "task": "Full-page OCR",
+      "line_count": 14
+    },
+    {
+      "id": "58E654DA",
+      "domain": "Government",
+      "category": "Government",
+      "task": "Document parsing",
+      "line_count": 29
+    },
+    {
+      "id": "FECFF8A0",
+      "domain": "Government",
+      "category": "Transportation",
+      "task": "Full-page OCR",
+      "line_count": 39
+    },
+    {
+      "id": "230D44A3",
+      "domain": "Government",
+      "category": "Government",
+      "task": "Full-page OCR",
+      "line_count": 31
+    },
+    {
+      "id": "A448D1F5",
+      "domain": "Government",
+      "category": "Mathematics",
+      "task": "Document parsing",
+      "line_count": 78
+    },
+    {
+      "id": "B2DEDBA0",
+      "domain": "Government",
+      "category": "Entertainment",
+      "task": "Full-page OCR",
+      "line_count": 22
+    },
+    {
+      "id": "6BFE2154",
+      "domain": "Government",
+      "category": "Medical",
+      "task": "Full-page OCR",
+      "line_count": 29
+    },
+    {
+      "id": "8640348A",
+      "domain": "Finance",
+      "category": "Religion",
+      "task": "Full-page OCR",
+      "line_count": 9
+    },
+    {
+      "id": "A4A1534D",
+      "domain": "Finance",
+      "category": "Agriculture",
+      "task": "Document parsing",
+      "line_count": 22
+    },
+    {
+      "id": "908E11C8",
+      "domain": "Finance",
+      "category": "Technology",
+      "task": "Full-page OCR",
+      "line_count": 39
+    },
+    {
+      "id": "DE643D99",
+      "domain": "Finance",
+      "category": "Transportation",
+      "task": "Document parsing",
+      "line_count": 77
+    },
+    {
+      "id": "213B2F80",
+      "domain": "Finance",
+      "category": "Medical",
+      "task": "Full-page OCR",
+      "line_count": 30
+    },
+    {
+      "id": "6BFE2154",
+      "domain": "Finance",
+      "category": "Medical",
+      "task": "Full-page OCR",
+      "line_count": 29
+    },
+    {
+      "id": "A448D1F5",
+      "domain": "Finance",
+      "category": "Mathematics",
+      "task": "Document parsing",
+      "line_count": 78
+    },
+    {
+      "id": "99DD52ED",
+      "domain": "Finance",
+      "category": "Mathematics",
+      "task": "Document parsing",
+      "line_count": 74
+    },
+    {
+      "id": "A0900FF1",
+      "domain": "Finance",
+      "category": "Medical",
+      "task": "Full-page OCR",
+      "line_count": 40
+    },
+    {
+      "id": "DB2533CD",
+      "domain": "Finance",
+      "category": "Technology",
+      "task": "Document parsing",
+      "line_count": 24
+    },
+    {
+      "id": "EBDA8D6A",
+      "domain": "Retail_Receipt",
+      "category": "Lifestyle",
+      "task": "Full-page OCR",
+      "line_count": 22
+    },
+    {
+      "id": "F2448AB6",
+      "domain": "Retail_Receipt",
+      "category": "Entertainment",
+      "task": "Table parsing",
+      "line_count": 117
+    },
+    {
+      "id": "9DD3CA14",
+      "domain": "Retail_Receipt",
+      "category": "Agriculture",
+      "task": "Full-page OCR",
+      "line_count": 17
+    },
+    {
+      "id": "77009AF9",
+      "domain": "Retail_Receipt",
+      "category": "Hospitality",
+      "task": "Full-page OCR",
+      "line_count": 23
+    },
+    {
+      "id": "9CD60110",
+      "domain": "Retail_Receipt",
+      "category": "Agriculture",
+      "task": "Full-page OCR",
+      "line_count": 7
+    },
+    {
+      "id": "FECFF8A0",
+      "domain": "Retail_Receipt",
+      "category": "Transportation",
+      "task": "Full-page OCR",
+      "line_count": 39
+    },
+    {
+      "id": "B2DBB4F6",
+      "domain": "Retail_Receipt",
+      "category": "Entertainment",
+      "task": "Full-page OCR",
+      "line_count": 13
+    },
+    {
+      "id": "AF83C6F8",
+      "domain": "Retail_Receipt",
+      "category": "Real Estate",
+      "task": "Document parsing",
+      "line_count": 36
+    },
+    {
+      "id": "213B2F80",
+      "domain": "Retail_Receipt",
+      "category": "Medical",
+      "task": "Full-page OCR",
+      "line_count": 30
+    },
+    {
+      "id": "A3407ABE",
+      "domain": "Retail_Receipt",
+      "category": "Medical",
+      "task": "Full-page OCR",
+      "line_count": 65
+    },
+    {
+      "id": "BFFA415E",
+      "domain": "Academic",
+      "category": "Education",
+      "task": "Document parsing",
+      "line_count": 35
+    },
+    {
+      "id": "CB50DE77",
+      "domain": "Academic",
+      "category": "Education",
+      "task": "Table parsing",
+      "line_count": 36
+    },
+    {
+      "id": "DF82A0C7",
+      "domain": "Academic",
+      "category": "Education",
+      "task": "Full-page OCR",
+      "line_count": 28
+    },
+    {
+      "id": "BBBBF073",
+      "domain": "Academic",
+      "category": "Education",
+      "task": "Document parsing",
+      "line_count": 17
+    },
+    {
+      "id": "656E1DDE",
+      "domain": "Academic",
+      "category": "Education",
+      "task": "Full-page OCR",
+      "line_count": 40
+    },
+    {
+      "id": "279F48BD",
+      "domain": "Academic",
+      "category": "Education",
+      "task": "Document parsing",
+      "line_count": 20
+    },
+    {
+      "id": "BFA5B4C9",
+      "domain": "Academic",
+      "category": "Education",
+      "task": "Document parsing",
+      "line_count": 30
+    },
+    {
+      "id": "E967A2C7",
+      "domain": "Academic",
+      "category": "Education",
+      "task": "Document parsing",
+      "line_count": 18
+    },
+    {
+      "id": "40D39B61",
+      "domain": "Academic",
+      "category": "Education",
+      "task": "Full-page OCR",
+      "line_count": 16
+    },
+    {
+      "id": "D26F9ABF",
+      "domain": "Academic",
+      "category": "Education",
+      "task": "Full-page OCR",
+      "line_count": 17
+    }
+  ]
+}

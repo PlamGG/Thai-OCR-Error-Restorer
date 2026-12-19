@@ -31,7 +31,7 @@ from universal_adapter import OCRDocumentAdapter
 # ------------------------------------------------------------------------------
 # 1. Pipeline Initialization (Singleton)
 # ------------------------------------------------------------------------------
-MODEL_DIR = BASE_DIR / "models" / "byt5_thai_ocr_ct2_int8"
+MODEL_DIR = BASE_DIR / "models" / "stage4_byt5_ct2_int8"
 METADATA_PATH = BASE_DIR / "docs" / "demo_samples" / "samples_metadata.json"
 
 print(f"Loading CTranslate2 INT8 model from {MODEL_DIR}...")
@@ -50,9 +50,60 @@ except Exception as e:
     tokenizer = None
     MODEL_LOADED = False
 
-# Load Samples Metadata
-with open(METADATA_PATH, "r", encoding="utf-8") as f:
-    SAMPLES_DATA = json.load(f)["samples"]
+# Load Samples Metadata (Built-in Fallback)
+BUILTIN_SAMPLES = [
+    {
+        "id": "sample1",
+        "title": "1. ใบเสร็จความร้อนร้านอาหารจริง (Hungry Nerd Thermal Receipt)",
+        "category": "Retail & Consumer",
+        "badges": ["Bilingual (Thai + English)", "Zero Mutation Guaranteed"],
+        "image_path": None,
+        "difficulty": "ใบเสร็จความร้อนร้านอาหาร ฟอนต์โมเดิร์นไม่มีหัว สัญลักษณ์หลอนท้ายราคา และตัวเลขทศนิยม",
+        "ocr_engines": {
+            "Tesseract 5 (tha_best)": "ซีสซี่ สไปซี่ชิกเก้นสเต็ก 149.00\nปีกไก่ซอสฮังกรีเนิร์ด 89.00\nไส้กรอกลาวาซีส 119.00\nพอร์คช็อปซอสแจ่ว 189.00\nสปาเก็ตตี้ครีมซอสแซลม่อน 278.00\nIce Lemon Tea Honey 118.00\nขนมปังชีส 30.00",
+            "EasyOCR (th)": "ซีสซี่ สไปชี่ชิกเก้นสเต็ก 149.00\nปีกไก่ชอสฮังกรีเนิร์ด 89.00\nไส้กรอกลาวาซีส 119.00\nพอร์คช็อปซอสแจ่ว 189.00\nสปาเก็ตตี้ครีมชอสแซลม่อน 278.00\nIce Lemon Tea Honey 118.00\nขนมปังซีส 30.00",
+            "OpenThaiOCR (NECTEC)": "ซีสซี่ สไปชี่ชิกเก้นสเต็ก 149.00\nปีกไก่ซอสฮังกรี้เนิร์ด 89.00\nไส้กรอกลาวาชีส 119.00\nพอร์คช็อปซอสแจ่ว 189.00\nสปาเก็ตตี้ครีมซอสแซลม่อน 278.00\nIce Lemon Tea Honey 118.00\nขนมปังชีส 30.00"
+        },
+        "ground_truth": "ชีสซี่ สไปซี่ชิกเก้นสเต็ก 149.00\nปีกไก่ซอสฮังกรี้เนิร์ด 89.00\nไส้กรอกลาวาชีส 119.00\nพอร์คช็อปซอสแจ่ว 189.00\nสปาเก็ตตี้ครีมซอสแซลม่อน 278.00\nIce Lemon Tea Honey 118.00\nขนมปังชีส 30.00"
+    },
+    {
+        "id": "sample2",
+        "title": "2. ตารางงบดุลแสดงฐานะการเงิน (Corporate Financial Statement)",
+        "category": "Finance & Accounting",
+        "badges": ["Markdown Table Safe", "Zero Mutation Guaranteed"],
+        "image_path": None,
+        "difficulty": "ตารางงบดุลการเงิน ทศนิยมทางบัญชี เส้นกั้นตาราง Markdown และสระลอยในช่องข้อมูล",
+        "ocr_engines": {
+            "Tesseract 5 (tha_best)": "| ส ินทรัพย์หมุนเวียน | จำนวนเง ิน (ล้านบาท) |\n| :--- | :---: |\n| เงินสดและรายการเท ียบเท่าเง ินสด | 328.65 |\n| เงินลงท ุนระยะสั้น - ส ุทธิ | 5,772.64 |\n| ลูกหน ี้การค้าและลูกหน ี้หมุนเว ียนอื่น - ส ุทธิ | 141.90 |\n| สินค้าคงเหลือ - ส ุทธิ | 340.83 |\n| ส ินทรัพย์หมุนเวียนอื่น | 80.59 |\n| รวมส ินทรัพย์หมุนเว ียน | 6,664.60 |",
+            "EasyOCR (th)": "| สนทรัพย์หมุนเวยน | จานวนเงน (ลานบาท) |\n| :--- | :---: |\n| เงินสดและรายการเทยบเทาเงนสด | 328.65 |\n| เงินลงทุนระยะสั้น - สทธ | 5,772.64 |\n| ลูกหนี้การค้าและลูกหนี้หมุนเวียนอื่น - สทธ | 141.90 |\n| สินค้าคงเหลือ - สทธ | 340.83 |\n| สนทรัพย์หมุนเวยนอื่น | 80.59 |\n| รวมสนทรัพย์หมุนเวยน | 6,664.60 |",
+            "OpenThaiOCR (NECTEC)": "| สินทรัพย์หมุนเวียน | จำนวนเงิน (ล้านบาท) |\n| :--- | :---: |\n| เงินสดและรายการเทียบเท่าเงินสด | 328.65 |\n| เงินลงทุนระยะสั้น - สุทธิ | 5,772.64 |\n| ลูกหนี้การค้าและลูกหนี้หมุนเวียนอื่น - สุทธิ | 141.90 |\n| สินค้าคงเหลือ - สุทธิ | 340.83 |\n| สินทรัพย์หมุนเวียนอื่น | 80.59 |\n| รวมสินทรัพย์หมุนเวียน | 6,664.60 |"
+        },
+        "ground_truth": "| สินทรัพย์หมุนเวียน | จำนวนเงิน (ล้านบาท) |\n| :--- | :---: |\n| เงินสดและรายการเทียบเท่าเงินสด | 328.65 |\n| เงินลงทุนระยะสั้น - สุทธิ | 5,772.64 |\n| ลูกหนี้การค้าและลูกหนี้หมุนเวียนอื่น - สุทธิ | 141.90 |\n| สินค้าคงเหลือ - สุทธิ | 340.83 |\n| สินทรัพย์หมุนเวียนอื่น | 80.59 |\n| รวมสินทรัพย์หมุนเวียน | 6,664.60 |"
+    },
+    {
+        "id": "sample3",
+        "title": "3. ประกาศกรุงเทพมหานคร (Bangkok Official Public Notice)",
+        "category": "Government & Legal",
+        "badges": ["Formal Thai", "Ghost Spacing Fixed"],
+        "image_path": None,
+        "difficulty": "ประกาศราชการกรุงเทพมหานคร ฟอนต์ TH Sarabun สระลอย วรรณยุกต์ซ้อนชั้น และศัพท์กฎหมาย",
+        "ocr_engines": {
+            "Tesseract 5 (tha_best)": "ประกาศกร ุงเทพมหานคร\nกร ุงเทพมหานครขอประกาศให ้ทราบว ่า ระบบขนส ่งมวลชนกร ุงเทพมหานคร เป ็นระบบขนส ่งมวลชนสาธารณะ\nเพ ื่อความเร ียบร ้อยและความปลอดภ ัย ประชาชนผู ้ใช ้บร ิการจะต ้องปฏ ิบ ัต ิตามข ้อบ ังค ับ\nผู ้ร ับส ัมปทานก ำหนด รวมท ั้งต ้องปฏ ิบ ัต ิให ้ถ ูกต ้องตามกฎหมายท ี่เก ี่ยวข ้อง\nห ้ามพกพาอาว ุธหร ือว ัตถ ุอ ันตรายเข ้าไปในบร ิเวณเขตของระบบฯ เว ้นแต ่เจ ้าพน ักงานท ี่ม ีอ ำนาจตามกฎหมาย\nฝ ่าฝ ืนปร ับไม ่เก ิน 5,000.- บาท",
+            "EasyOCR (th)": "ประกาศกรุงเทพมหานคร\nกรุงเทพมหานครขอประกาศให้ทราบว่า ระบบขนส่งมวลชนกรุงเทพมหานคร เป็นระบบขนส่งมวลชนสาธารณะ\nเพื่อความเรียบร้อยและดวามปลอดภัย ประชาชนผู้ไช้บริการฉะต้องปฏิบัติตามข้อบังคับ\nผู้รับรัมปทานก้าหนด รวมทั่งด้องปฏิบัติไห้กูกต้องดามกฎหมายทีเกียวข้อง\nห้ามพกพาอาวุธหรีอวัดถุอันดรายเข้าไปไนบริเวณเขดของระบบฯ เว้นแด่เจ้าพนักงานทีมีอำนาจดามกฎหมาย\nฝ่าฝินปรับไม่เกิน 5,000.- บาท",
+            "OpenThaiOCR (NECTEC)": "ประกาศกรุงเทพมหานคร\nกรุงเทพมหานครขอประกาศให้ทราบว่า ระบบขนส่งมวลชนกรุงเทพมหานคร เป็นระบบขนส่งมวลชนสาธารณะ\nเพื่อความเรียบร้อยและความปลอดภัย ประชาชนผู้ใช้บริการจะต้องปฏิบัติตามข้อบังคับ\nผู้รับสัมปทานกำหนด รวมทั้งต้องปฏิบัติให้ถูกต้องตามกฎหมายที่เกี่ยวข้อง\nห้ามพกพาอาวุธหรือวัตถุอันตรายเข้าไปในบริเวณเขตของระบบฯ เว้นแต่เจ้าพนักงานที่มีอำนาจตามกฎหมาย\nฝ่าฝืนปรับไม่เกิน 5,000 บาท"
+        },
+        "ground_truth": "ประกาศกรุงเทพมหานคร\nกรุงเทพมหานครขอประกาศให้ทราบว่า ระบบขนส่งมวลชนกรุงเทพมหานคร เป็นระบบขนส่งมวลชนสาธารณะ\nเพื่อความเรียบร้อยและความปลอดภัย ประชาชนผู้ใช้บริการจะต้องปฏิบัติตามข้อบังคับ\nผู้รับสัมปทานกำหนด รวมทั้งต้องปฏิบัติให้ถูกต้องตามกฎหมายที่เกี่ยวข้อง\nห้ามพกพาอาวุธหรือวัตถุอันตรายเข้าไปในบริเวณเขตของระบบฯ เว้นแต่เจ้าพนักงานที่มีอำนาจตามกฎหมาย\nฝ่าฝืนปรับไม่เกิน 5,000 บาท"
+    }
+]
+
+if METADATA_PATH.exists():
+    try:
+        with open(METADATA_PATH, "r", encoding="utf-8") as f:
+            SAMPLES_DATA = json.load(f)["samples"]
+    except Exception:
+        SAMPLES_DATA = BUILTIN_SAMPLES
+else:
+    SAMPLES_DATA = BUILTIN_SAMPLES
 
 SAMPLE_MAP = {s["title"]: s for s in SAMPLES_DATA}
 SAMPLE_TITLES = [s["title"] for s in SAMPLES_DATA]
@@ -235,9 +286,11 @@ with gr.Blocks(title="🦆 DuckerOCR-Restore-Thai Demo", css=custom_css) as demo
                             ) + '</div>'
 
                         badges_display = gr.HTML(value=render_badges(SAMPLE_TITLES[0]))
+                        first_img = SAMPLE_MAP[SAMPLE_TITLES[0]].get("image_path")
+                        first_img_path = str(BASE_DIR / first_img) if first_img and (BASE_DIR / first_img).exists() else None
                         doc_image = gr.Image(
-                            value=str(BASE_DIR / SAMPLE_MAP[SAMPLE_TITLES[0]]["image_path"]),
-                            label="🖼️ ภาพถ่ายเอกสารจริงต้นฉบับ",
+                            value=first_img_path,
+                            label="ภาพถ่ายเอกสารจริงต้นฉบับ",
                             height=260,
                         )
                         diff_reason = gr.Textbox(
@@ -270,7 +323,8 @@ with gr.Blocks(title="🦆 DuckerOCR-Restore-Thai Demo", css=custom_css) as demo
                 # Event handlers for Tab 1
                 def on_sample_change(selected_title, selected_engine):
                     sample = SAMPLE_MAP[selected_title]
-                    img_path = str(BASE_DIR / sample["image_path"])
+                    raw_img = sample.get("image_path")
+                    img_path = str(BASE_DIR / raw_img) if raw_img and (BASE_DIR / raw_img).exists() else None
                     difficulty = sample["difficulty"]
                     ocr_text = sample["ocr_engines"].get(selected_engine, "")
                     badges_html = render_badges(selected_title)

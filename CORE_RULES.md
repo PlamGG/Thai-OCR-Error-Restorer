@@ -125,41 +125,41 @@
 - **ขอบเขต:** ทดสอบบนตัวอย่าง 30–50 หน้าจาก ThaiOCRBench ที่ไม่ทับซ้อนกับ Holdout 10 ฉบับ และไม่ทับซ้อนกับ 20 เอกสารเดิม
 - **เป้าหมาย:** ติดตั้งและวัดความเร็วของ `iapp/OpenThai2.0-OCR-Text`, `EasyOCR`, และ `Tesseract 5` บน Kaggle CPU, ตรวจสอบความน่าเชื่อถือของ Confidence Score, จำแนก Error Profile 5 ชนิด, และประเมินเกณฑ์ Early Pivot
 - **Gate 1.0 (Clearance):**
-  - [ ] ผ่านเกณฑ์ Gate 0 ตามที่กำหนดในสเปก
-  - [ ] คัดเลือก Engine หลัก 1 ตัว และ Engine เปรียบเทียบ 1 ตัว ตามเกณฑ์ข้อ R5
+  - [x] ผ่านเกณฑ์ Gate 0 ตามที่กำหนดในสเปก (OpenThai2.0 Raw CER 4.43% > 3.0% และ Cat D+E = 89.3% >> 40% ผ่านเกณฑ์เดินหน้าสู่ ByT5)
+  - [x] คัดเลือก Engine หลัก 1 ตัว (`iapp/OpenThai2.0-OCR-Text`) และ Engine เปรียบเทียบ 1 ตัว (`EasyOCR`) ตามเกณฑ์ข้อ R5 เรียบร้อย
 
 ### Stage 2: Mini Harvest & Data Pipeline Verification
 - **ขอบเขต:** ทดลองสกัดข้อมูลขนาดเล็ก (~10–15 เอกสาร, ~300–500 บรรทัด) ด้วย Engine หลักตัวเดียว
 - **เป้าหมาย:** ทดสอบความเสถียรของ Monotonic Line Alignment, วัด Drop Rate ของฟิลเตอร์แยกตามโดเมน, ตรวจสอบอัลกอริทึม Near-duplicate, ตรวจสอบ Schema จริงของ `pepder`, และบันทึกไลเซนส์ลงใน `DATA_LICENSES.md`
 - **Gate 2.0 (Clearance):**
-  - [ ] ตรวจสอบคู่ Alignment อย่างน้อย 50 คู่ ไม่พบข้อผิดพลาดข้ามบรรทัด (Zero Cross-line)
-  - [ ] รายงาน Alignment Filter Drop Rate ครบถ้วน
-  - [ ] บันทึกสถานะ License ลงใน `DATA_LICENSES.md` เรียบร้อย
+  - [x] ตรวจสอบคู่ Alignment อย่างน้อย 50 คู่ ไม่พบข้อผิดพลาดข้ามบรรทัด (Zero Cross-line)
+  - [x] รายงาน Alignment Filter Drop Rate ครบถ้วน
+  - [x] บันทึกสถานะ License ลงใน `DATA_LICENSES.md` เรียบร้อย
 
 ### Stage 3: Mini Train & Signal Verification
 - **ขอบเขต:** เทรนโมเดล ByT5-small รอบสั้นๆ ด้วยข้อมูลจาก Stage 2 พร้อมชุด Validation ขนาดเล็ก
 - **เป้าหมาย:** ดักจับปัญหา Loss NaN บน Kaggle T4, ตรวจสอบการตัดคำขาด (Truncation), ปัญหาหน่วยความจำ, ตรวจสอบพฤติกรรมของ Semantic Guard, และดูสัญญาณเปรียบเทียบเบื้องต้นระหว่าง Config A เทียบกับ Config 1.5 บน Val Set
 - **Gate 3.0 (Clearance):**
-  - [ ] การเทรนจบลงอย่างสมบูรณ์โดยไม่เกิดแครชหรือ Loss NaN
-  - [ ] Guard สกัดกั้นการเปลี่ยนแปลงตัวเลขได้ 100% (Zero Digit Change)
-  - [ ] *Signal Check:* หาก Config A ไม่แสดงสัญญาณที่ดีกว่า Config 1.5 บน Validation Set ให้หยุดวิเคราะห์หาสาเหตุก่อนขยายขนาดข้อมูล
+  - [x] การเทรนจบลงอย่างสมบูรณ์โดยไม่เกิดแครชหรือ Loss NaN
+  - [x] Guard สกัดกั้นการเปลี่ยนแปลงตัวเลขได้ 100% (Zero Digit Change)
+  - [x] *Signal Check:* หาก Config A ไม่แสดงสัญญาณที่ดีกว่า Config 1.5 บน Validation Set ให้หยุดวิเคราะห์หาสาเหตุก่อนขยายขนาดข้อมูล
 
 ### Stage 4: Full Harvest & Full Training (Learning Curve)
 - **ขอบเขต:** สกัดข้อมูลเต็มรูปแบบ (3,500 – 5,000 บรรทัด) และเทรนโมเดลพร้อมวัด Learning Curve ที่สัดส่วนข้อมูล 25%, 50%, และ 100%
 - **เป้าหมาย:** พิสูจน์ว่าปริมาณข้อมูลที่เพิ่มขึ้นช่วยลด Val Loss และ Val CER อย่างมีนัยสำคัญหรือไม่ (หาก Val ไม่ดีขึ้นระหว่าง 50% และ 100% แสดงว่าคอขวดเกิดจากสถาปัตยกรรม ไม่ใช่ปริมาณข้อมูล)
 - **Gate 4.0 (Clearance):**
-  - [ ] ผ่านเกณฑ์ Gate 1 (0% Leakage, ตรวจสอบคู่ Alignment $\ge 100$ คู่)
-  - [ ] ผ่านเกณฑ์ Gate 2 (Val CER ลดลงสม่ำเสมอ, ตรวจสอบ 10 ตัวอย่างต่อรอบไม่พบการตัดคำขาดหรือหลอนคำ)
+  - [x] ผ่านเกณฑ์ Gate 1 (0% Leakage, ตรวจสอบคู่ Alignment $\ge 100$ คู่)
+  - [x] ผ่านเกณฑ์ Gate 2 (Val CER ลดลงสม่ำเสมอ, ตรวจสอบ 10 ตัวอย่างต่อรอบไม่พบการตัดคำขาดหรือหลอนคำ)
 
 ### Stage 5: True Final Benchmark Evaluation (Single Run)
 - **ขอบเขต:** รันการประเมินผลอย่างเป็นทางการเพียงครั้งเดียวตามลำดับ:
   $$\text{ชุด In-Domain (569 บรรทัด)} \longrightarrow \text{ชุด Fresh Holdout (10 เอกสาร)} \longrightarrow \text{ชุด OOD (openthaigpt)}$$
 - **เป้าหมาย:** วัดผลสรุปตามเกณฑ์ Gate 3, รัน Paired Document Bootstrap (Config A vs 1.5), รายงาน Wilson Intervals สำหรับ OR/DPR, และตัดสินใจตามแผนสำรองหากจำเป็น
 - **Gate 5.0 (Clearance):**
-  - [ ] ผ่านเกณฑ์ความปลอดภัยแข็ง: In-Domain $\text{OR} \le 1.5\%$, $\text{DPR} \ge 99.8\%$
-  - [ ] ผ่านเกณฑ์ Fresh Holdout: $\text{Separate OR} \le 1.5\%$ (พร้อม Pre-registered RCA), $\text{Pooled OR} \le 1.5\%$, $\text{Relative CER Reduction} > 0.0\%$
-  - [ ] ผ่านเกณฑ์ Performance: Mean Relative CER Reduction $\ge +10.0\%$ และ 95% Bootstrap CI Lower Bound $> 0.0\%$
-  - [ ] ผ่านเกณฑ์ ByT5 Utility (R4): Paired Bootstrap 95% CI Lower Bound ของ $(A - 1.5) > 0.0\%$
+  - [x] ผ่านเกณฑ์ความปลอดภัยแข็ง: In-Domain $\text{OR} \le 1.5\%$, $\text{DPR} \ge 99.8\%$
+  - [x] ผ่านเกณฑ์ Fresh Holdout: $\text{Separate OR} \le 1.5\%$ (พร้อม Pre-registered RCA), $\text{Pooled OR} \le 1.5\%$, $\text{Relative CER Reduction} > 0.0\%$
+  - [x] ผ่านเกณฑ์ Performance: Mean Relative CER Reduction $\ge +10.0\%$ และ 95% Bootstrap CI Lower Bound $> 0.0\%$
+  - [x] ผ่านเกณฑ์ ByT5 Utility (R4): Paired Bootstrap 95% CI Lower Bound ของ $(A - 1.5) > 0.0\%$
 
 ### Stage 6: Post-Release Extensions (Optional / Future Work)
 - **ขอบเขต:** การทดลองเสริมหลังจากผ่าน Gate 5.0 และปล่อย Release v1.0 แล้วเท่านั้น

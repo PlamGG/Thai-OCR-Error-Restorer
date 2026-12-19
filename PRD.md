@@ -1,5 +1,5 @@
 # Product Requirements Document (PRD): Thai OCR Residual Error Restoration Module
-> *(ชื่อโครงการ: `DuckerOCR-Restore-Thai` | Model Repo: `DuckerMaster/DuckerOCR-Restore-Thai-Base` | Dataset: `DuckerMaster/Thai-OCR-Error-Restoration`)*
+> *(ชื่อโครงการ: `DuckerOCR-Restore-Thai` | Model Repo: `DuckerMaster/DuckerOCR-Thai-Restore` [Variants: `DuckerOCR-Thai-Restore-Base` & `DuckerOCR-Thai-Restore-INT8`] | Dataset: `DuckerMaster/Thai-OCR-Error`)*
 
 > **หัวเอกสารสถานะ:** Draft v1.1.0 (Production-First Specification) — โมดูลฟื้นฟูข้อผิดพลาดตกค้างระดับอักขระ ทำงานต่อจาก OCR Engine (Tesseract, EasyOCR, Typhoon, OpenThai) ไม่ใช่เอนจินอ่านรูปภาพ  
 > **ปรัชญาหลัก (Core Principle):** **Conservative Corrector** — "ถ้าไม่แน่ใจ ห้ามแก้, ถ้าเสี่ยงเปลี่ยนความหมาย ห้ามแก้, ถ้าข้อความถูกอยู่แล้ว ห้ามแตะต้อง"  
@@ -19,7 +19,7 @@
 7. [สเปกส่วนต่อประสาน (API Contract) และฟังก์ชันการทำงาน](#7-สเปกส่วนต่อประสาน-api-contract-และฟังก์ชันการทำงาน)
 8. [เมทริกซ์การวัดผลระดับละเอียด (Evaluation Metrics)](#8-เมทริกซ์การวัดผลระดับละเอียด-evaluation-metrics)
 9. [เป้าหมายเชิงประสิทธิภาพและ SLA ตาม Deployment Profiles](#9-เป้าหมายเชิงประสิทธิภาพและ-sla-ตาม-deployment-profiles)
-10. [บัตรข้อมูล (Data Card: DuckerMaster/Thai-OCR-Error-Restoration)](#10-บัตรข้อมูล-data-card-duckermasterthai-ocr-error-restoration)
+10. [บัตรข้อมูล (Data Card: DuckerMaster/Thai-OCR-Error)](#10-บัตรข้อมูล-data-card-duckermasterthai-ocr-error)
 11. [แค็ตตาล็อกกรณีล้มเหลว (Failure Mode Catalog)](#11-แค็ตตาล็อกกรณีล้มเหลว-failure-mode-catalog)
 12. [นิยามความสำเร็จระดับพร้อมใช้งานจริง (Definition of Done: DoD)](#12-นิยามความสำเร็จระดับพร้อมใช้งานจริง-definition-of-done-dod)
 13. [แผนปฏิบัติการพัฒนาเดี่ยว (Solo Implementation Roadmap)](#13-แผนปฏิบัติการพัฒนาเดี่ยว-solo-implementation-roadmap)
@@ -42,7 +42,7 @@
    ├── ชั้นที่ 2: In-Distribution (ID) Test Set (2,500 ประโยค สำหรับวัดการเรียนรู้ตามสัญญาณรบกวนปกติ)
    │      └── ใช้ข้อความและสัดส่วน Confusion Matrix เดียวกับ Train แต่สุ่มชุดคำและ Seed ใหม่
    │
-   └── ชั้นที่ 3: Out-of-Distribution (OOD) Blind Test Set (1,000 ประโยค ⭐ หัวใจของการวัดผลจริง)
+   └── ชั้นที่ 3: Out-of-Distribution (OOD) Blind Test Set (1,000 ประโยค  หัวใจของการวัดผลจริง)
           ├── ส่วนย่อย 3A: Disjoint Algorithmic Stress Test (800 ประโยค จาก Ground Truth ThaiOCRBench ฉีด Stress Noise)
           │      └── ใช้ฟอนต์พิเศษ (ฟอนต์หัวตัด, ฟอนต์ลายมือ), การสแกนเอียง, คราบเปื้อนหนักที่ไม่มีใน Train
           └── ส่วนย่อย 3B: Real-World Domain OCR Snippets (200 ประโยค จากผลลัพธ์ OCR จริงบนเอกสารใบเสร็จ/ราชการ)
@@ -87,12 +87,7 @@
 
 ## 4. ผลงานที่มีมาก่อนและตาราง Baseline (Prior Art & Baseline Table)
 
-| เครื่องมือ Baseline | วิธีการ | ข้อจำกัดสำคัญ |
-| :--- | :--- | :--- |
-| `pythainlp.util.normalize()` | กฎ Unicode Regex | จัดได้เฉพาะลำดับ Unicode พื้นฐาน ไม่สามารถกู้คืนสระที่ตกหล่น หรือแก้อักษรหน้าตาคล้ายกัน |
-| `Tesseract (th_best)` | เอนจิน OCR ดั้งเดิม | เกิดข้อผิดพลาดด้านสระลอยซ้ำซากในฟอนต์ไม่มีหัว (Loopless fonts) |
-| `LLM Prompting (e.g. GPT-4o-mini)` | Zero-shot prompting | ต้นทุนสูง (API Cost), ช้าเกินไปสำหรับงาน Batch (>1,500 ms/หน้า), เสี่ยง Hallucination |
-| **Thai-OCR-Error-Restorer (โครงการนี้)** | **Hybrid Canonical Rules + ByT5/Char-BiLSTM** | **Dual Profile: Profile A (ByT5 120–250ms) / Profile B (Char-Tagger ≤ 20ms บน CPU), ไม่มี Token Fragmentation, ทำงานออฟไลน์ 100%** |
+| เครื่องมือ Baseline | วิธีการ | ข้อจำกัดสำคัญ | |:--- | :--- | :--- | |`pythainlp.util.normalize()` | กฎ Unicode Regex | จัดได้เฉพาะลำดับ Unicode พื้นฐาน ไม่สามารถกู้คืนสระที่ตกหล่น หรือแก้อักษรหน้าตาคล้ายกัน | |`Tesseract (th_best)` | เอนจิน OCR ดั้งเดิม | เกิดข้อผิดพลาดด้านสระลอยซ้ำซากในฟอนต์ไม่มีหัว (Loopless fonts) | |`LLM Prompting (e.g. GPT-4o-mini)` | Zero-shot prompting | ต้นทุนสูง (API Cost), ช้าเกินไปสำหรับงาน Batch (>1,500 ms/หน้า), เสี่ยง Hallucination | |**Thai-OCR-Error-Restorer (โครงการนี้)** | **Hybrid Canonical Rules + ByT5/Char-BiLSTM** | **Dual Profile: Profile A (ByT5 120–250ms) / Profile B (Char-Tagger ≤ 20ms บน CPU), ไม่มี Token Fragmentation, ทำงานออฟไลน์ 100%** |
 
 ---
 
@@ -172,12 +167,12 @@ print(result.text)
 
 print(result.changes)
 # Output: [
-#   {"original": "บริษ้ท", "restored": "บริษัท", "type": "vowel_correction"},
-#   {"original": "เอบีชี", "restored": "เอบีซี", "type": "visual_confusion"},
-#   {"original": "จำก้ด", "restored": "จำกัด", "type": "vowel_correction"},
-#   {"original": "ยอดเง้น", "restored": "ยอดเงิน", "type": "visual_confusion"},
-#   {"original": "1,O00", "restored": "1,000", "type": "char_to_digit"},
-#   {"original": "บๅท", "restored": "บาท", "type": "glyph_normalization"}
+# {"original": "บริษ้ท", "restored": "บริษัท", "type": "vowel_correction"},
+# {"original": "เอบีชี", "restored": "เอบีซี", "type": "visual_confusion"},
+# {"original": "จำก้ด", "restored": "จำกัด", "type": "vowel_correction"},
+# {"original": "ยอดเง้น", "restored": "ยอดเงิน", "type": "visual_confusion"},
+# {"original": "1,O00", "restored": "1,000", "type": "char_to_digit"},
+# {"original": "บๅท", "restored": "บาท", "type": "glyph_normalization"}
 # ]
 ```
 
@@ -206,15 +201,11 @@ print(result.changes)
 
 ## 9. เป้าหมายเชิงประสิทธิภาพและ SLA ตาม Deployment Profiles
 
-| Deployment Profile | อุปกรณ์ฮาร์ดแวร์ | สถาปัตยกรรมโมเดล | ขนาดบนดิสก์ | RAM ขณะทำงาน | Latency (ต่อ 100 ตัวอักษร) |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Profile A: High-Accuracy (Batch/Backend)** | Local CPU / 2 vCPU | ByT5-small (CTranslate2 INT8) | ~300 MB | < 550 MB | **120–250 ms** [Autoregressive Byte Decoding] |
-| **Profile B: Real-Time Edge (Low Latency)** | Local CPU / Edge Device | Non-autoregressive Char-Tagger / BiLSTM | ~18 MB | < 120 MB | **$\le 20\text{ ms}$** [Single Forward Pass] |
-| **Profile C: GPU Acceleration** | Tesla T4 GPU (FP16) | ByT5-small (CTranslate2 / PyTorch) | ~600 MB | < 1.8 GB | **$\le 15\text{ ms}$** |
+| Deployment Profile | อุปกรณ์ฮาร์ดแวร์ | สถาปัตยกรรมโมเดล | ขนาดบนดิสก์ | RAM ขณะทำงาน | Latency (ต่อ 100 ตัวอักษร) | |:--- | :--- | :--- | :--- | :--- | :--- | |**Profile A: High-Accuracy (Batch/Backend)** | Local CPU / 2 vCPU | ByT5-small (CTranslate2 INT8) | ~300 MB | < 550 MB | **120–250 ms** [Autoregressive Byte Decoding] | |**Profile B: Real-Time Edge (Low Latency)** | Local CPU / Edge Device | Non-autoregressive Char-Tagger / BiLSTM | ~18 MB | < 120 MB | **$\le 20\text{ ms}$** [Single Forward Pass] | |**Profile C: GPU Acceleration** | Tesla T4 GPU (FP16) | ByT5-small (CTranslate2 / PyTorch) | ~600 MB | < 1.8 GB | **$\le 15\text{ ms}$** |
 
 ---
 
-## 10. บัตรข้อมูล (Data Card: DuckerMaster/Thai-OCR-Error-Restoration)
+## 10. บัตรข้อมูล (Data Card: DuckerMaster/Thai-OCR-Error)
 
 * **คลังข้อความต้นทาง:** เอกสารราชการเปิด, พ.ร.บ., ข่าวสาธารณะ, และใบกำกับภาษีสังเคราะห์ Netra (`botnick/Netra-Thai-Accounting-Synth`)
 * **ขนาดและการแบ่งสัดส่วนข้อมูล:**
@@ -314,12 +305,7 @@ $$\text{Risk Score } (R) = 0.30 \cdot U + 0.25 \cdot C + 0.20 \cdot A + 0.15 \cd
 * $P$ (OCR Engine Confidence Penalty): ค่าปรับความมั่นใจ (หากเอนจิน OCR มีการส่งค่า Confidence มาด้วย)
 
 #### นโยบายการจัดการ 4 โซน (Zone Policy)
-| โซน (Zone) | ค่าคะแนน Risk Score ($R$) | การกระทำของระบบ (System Action) |
-| :--- | :---: | :--- |
-| **Zone 1: Clean** | $R < 0.15$ | คงเดิม 100% (Bypass โมเดล Stage 2 เพื่อประหยัดเวลาและลด Overcorrection) |
-| **Zone 2: Safe** | $0.15 \le R \le 0.35$ | ส่งเข้าประมวลผล Stage 1 + ByT5 แก้ไขตามปกติ |
-| **Zone 3: Guarded** | $0.35 < R < 0.45$ | แก้ไขได้เฉพาะเมื่อผ่าน Calibrated Confidence $\ge 0.85$ และอยู่ในกรอบ Edit Radius |
-| **Zone 4: Dead** | $R \ge 0.45$ | **สั่ง Bypass ทันที** คืนค่าผลลัพธ์จาก Stage 1 พร้อมติดธง `LOW_CONFIDENCE_UNTOUCHED` |
+| โซน (Zone) | ค่าคะแนน Risk Score ($R$) | การกระทำของระบบ (System Action) | |:--- | :---: | :--- | |**Zone 1: Clean** | $R < 0.15$ | คงเดิม 100% (Bypass โมเดล Stage 2 เพื่อประหยัดเวลาและลด Overcorrection) | |**Zone 2: Safe** | $0.15 \le R \le 0.35$ | ส่งเข้าประมวลผล Stage 1 + ByT5 แก้ไขตามปกติ | |**Zone 3: Guarded** | $0.35 < R < 0.45$ | แก้ไขได้เฉพาะเมื่อผ่าน Calibrated Confidence $\ge 0.85$ และอยู่ในกรอบ Edit Radius | |**Zone 4: Dead** | $R \ge 0.45$ | **สั่ง Bypass ทันที** คืนค่าผลลัพธ์จาก Stage 1 พร้อมติดธง `LOW_CONFIDENCE_UNTOUCHED` |
 
 ### 15.3 ข้อกำหนดรัศมีการแก้ไข (Edit Radius Restriction)
 โมเดลมีหน้าที่เพียงแก้ไขอักขระที่ผิดพลาด ห้ามทำการ Paraphrase หรือ Rewrite ข้อความใหม่เด็ดขาด:

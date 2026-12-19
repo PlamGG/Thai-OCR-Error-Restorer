@@ -101,7 +101,7 @@ class DuckerOCRPipeline:
         self.tokenizer = None
         self.pytorch_model = None
 
-        default_model_dir = BASE_DIR / "models" / "byt5_thai_ocr_ct2_int8"
+        default_model_dir = BASE_DIR / "models" / "stage4_byt5_ct2_int8"
         target_model_dir = Path(model_path) if model_path else default_model_dir
 
         if self.enable_neural and target_model_dir.exists():
